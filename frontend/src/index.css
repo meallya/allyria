@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f5f2eb;
+  --color-paper: #fcfaf6;
+  --color-ink: #292a2d;
+  --color-muted: #6f6d67;
+  --color-line: #e8e3d9;
+  --color-brown: #76604d;
+  --color-rose: #a64f55;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+:root {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brown);
+  outline-offset: 3px;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: white;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--color-brown);
+}
+
+.form-control::placeholder {
+  color: var(--color-muted);
+}
+
+::selection {
+  color: var(--color-paper);
+  background: var(--color-brown);
+}
+
+.app-route-content {
+  animation: route-content-in 220ms ease-out both;
+}
+
+.book-card {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.book-cover {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.reader-cover-opening {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.book-card > a:hover .book-cover,
+.book-card > a:focus-visible .book-cover {
+  transform: translateY(-3px) rotate(-0.4deg);
+  box-shadow: 7px 12px 22px rgb(46 39 31 / 18%);
+}
+
+button:not(:disabled) {
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.progress-fill {
+  transition: width 320ms ease-out;
+}
+
+@keyframes route-content-in {
+  from {
+    opacity: 0.75;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reader-pdf-page {
+  isolation: isolate;
+}
+
+.allyria-pdf-text-layer {
+  --min-font-size: 1;
+  --total-scale-factor: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  line-height: 1;
+  user-select: text;
+}
+
+.allyria-pdf-text-layer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  user-select: text;
+}
+
+.allyria-pdf-text-layer > :not(.markedContent),
+.allyria-pdf-text-layer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(calc(1 / var(--min-font-size)));
+}
+
+.allyria-pdf-text-layer .markedContent {
+  display: contents;
+}
+
+.reader-pdf-highlights {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reader-pdf-highlight {
+  position: absolute;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.page-turn-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  perspective: 1800px;
+  -webkit-perspective: 1800px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.page-turn-live,
+.page-turn-epub-live {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.page-turn-stage {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  perspective: 1800px;
+  -webkit-perspective: 1800px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.page-turn-underlay,
+.page-turn-leaf {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.page-turn-underlay {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.page-turn-leaf {
+  z-index: 2;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.page-turn-leaf-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.page-turn-leaf-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.page-turn-leaf-back {
+  transform: rotateY(180deg);
+}
+
+.page-turn-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.page-turn-shadow-forward {
+  background: linear-gradient(90deg, rgb(29 24 19 / 36%), rgb(29 24 19 / 8%) 24%, transparent 62%);
+}
+
+.page-turn-shadow-backward {
+  background: linear-gradient(270deg, rgb(29 24 19 / 36%), rgb(29 24 19 / 8%) 24%, transparent 62%);
+}
+
+.page-turn-image {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgb(46 39 31 / 14%));
+}
+
+.page-turn-text-content {
+  width: min(100%, 48rem);
+  height: 100%;
+  padding: 2rem 1.5rem;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.page-turn-edge {
+  position: absolute;
+  z-index: 25;
+  top: 0;
+  bottom: 0;
+  display: none;
+  width: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.page-turn-edge:disabled {
+  cursor: default;
+}
+
+.page-turn-edge-left {
+  left: 0;
+}
+
+.page-turn-edge-right {
+  right: 0;
+}
+
+.page-turn-edge-left:not(:disabled):hover {
+  background: linear-gradient(90deg, rgb(41 42 45 / 5%), transparent);
+}
+
+.page-turn-edge-right:not(:disabled):hover {
+  background: linear-gradient(270deg, rgb(41 42 45 / 5%), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .app-route-content {
+    animation: none;
+  }
+
+  .book-card > a:hover .book-cover,
+  .book-card > a:focus-visible .book-cover,
+  button:not(:disabled):active {
+    transform: none !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page-turn-edge {
+    display: block;
+  }
+}
